@@ -1,1 +1,5 @@
-Welcome to the SoC wiki!
+# Consola de videojuegos programable
+## Descripción
+Este proyecto corresponde a la implementación de una consola de videojuegos, fácilmente programable en C, en una FPGA, mediante la utilización del soft processor LM32, aprovechando el Framework Litex, el cual permite implementar SoC de forma rápida y eficiente.
+
+## Diagrama del SoC

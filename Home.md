@@ -2,8 +2,11 @@
 ## Descripción
 Este proyecto corresponde a la implementación de una consola de videojuegos, fácilmente programable en C, en una FPGA, mediante la utilización del soft processor LM32, aprovechando el Framework Litex, el cual permite implementar SoC de forma rápida y eficiente.
 ## Especificaciones
-Esta consola posee una pantalla LCD de 2,2 pulgadas, con una resolución de 176x220 pixeles. cuenta con una salida de jack estéreo, 4 botones, y un lector de tarjeta SD, que sirve para almacenar los datos de Audio del videojuego.
- 
+Esta consola posee una pantalla LCD de 2,2 pulgadas, con una resolución de 176x220 pixeles. cuenta con una salida de jack estéreo, 4 botones, y un lector de tarjeta SD, que sirve para almacenar los datos de Audio del videojuego. El sistema es montado en una Tarjeta Basys 3, que cuenta con una FPGA Artyx 7 XC7A35T-1CPG236C de la marca Xilinx. Por otro lado se utiliza una pantalla con un controlador ILI9225, para el audio se utiliza una DAC I2S genérico con salida Jack estéreo, y para la tarjeta micro SD, se utiliza un lector genérico con soporte para 3.3v.
+
+## Funcionamiento
+Este sistema es capaz de ejecutar un juego en 2D, por medio del uso de Tiles. La pantalla es dividida en 20x16 Casillas, y cada casilla puede cargar un Tile entre 32 disponibles, Un tile es una cuadro de 11x11 pixeles, el cual es diseñado utilizando 16 colores. El conjunto de lites es cargados cada vez que se realiza la transferencia del archivo .bit a la FPGA.
+
 
 ## Descripción del SoC
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Diagrama%20WH.png?raw=true)

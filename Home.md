@@ -27,7 +27,7 @@ Permite la comunicación entre el procesador y un periférico externo, en este c
 Este periférico se utilizara para los botones que realizaran tareas determinadas en el juego. Su acceso solo se dara mediante interrupciones.
 
 ### AudVid
-Este periférico ha sido desarrollado desde cero en verilog, su función es organizar los datos que son eniviados a la pantalla, y al DAC desde la SD. Mediante este periférico, el procesador únicamente debe encargarse de modificar un banco registros que inidica la posicion en la pantalla de cada Tile, y el estado de reproduccion de  
+Este periférico ha sido desarrollado desde cero en verilog, su función es organizar los datos que son enviados a la pantalla, y al DAC desde la SD. Mediante este periférico, el procesador únicamente debe encargarse de modificar un banco registros que indica la posición en la pantalla de cada Tile, y el estado de reproducción de dos pistas que pueden ser seleccionadas entre un conjunto de 7, las cuales son almacenadas en la tarjeta micro SD.   
 
 
 ...

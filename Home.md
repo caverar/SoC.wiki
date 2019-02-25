@@ -9,3 +9,10 @@ Esta consola posee una pantalla LCD de 2,2 pulgadas, con una resolución de 176x
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Diagrama%20WH.png?raw=true)
 
 El SoC consta de un bus Wishbone, que comunica al maestro del sistema que se indica de color rojo (LM32), con sus eslavos que se indican de color azul (periféricos). Además, el periférico AudVid controla a los tres Subperiféricos, que se indican en verde. Estos Subperiféricos, junto al periférico GPIO, corresponden a los medios de interacción del sistema con el usuario.
+
+## Soft Processor
+El encargado de ejecutar el videojuego, sera el procesador LM32, un procesador de licencia libre, desarrollado por la compañía Lattice con el fin de ser utilizado en sus FPGA. Este procesador cuenta con un tamaño de palabra de 32 bits, posee una ALU que trabaja con un pipeline de 6 niveles, capaz de multiplicar sin la necesidad de un periférico externo, ademas tiene soporte para interrupciones. Su programación se realiza en el lenguaje C.  
+
+## Periféricos
+
+

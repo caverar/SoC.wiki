@@ -17,16 +17,16 @@ El SoC consta de un bus Wishbone, que comunica al maestro del sistema que se ind
 El encargado de ejecutar el videojuego, sera el procesador LM32, un procesador de licencia libre, desarrollado por la compañía Lattice con el fin de ser utilizado en sus FPGA. Este procesador cuenta con un tamaño de palabra de 32 bits, posee una ALU que trabaja con un pipeline de 6 niveles, capaz de multiplicar sin la necesidad de un periférico externo, ademas tiene soporte para interrupciones. Su programación se realiza en el lenguaje C.  
 
 ## Periféricos
-# Timer
+### Timer
 Cumple la función de contador para cuando lo requiere el procesador,en este caso en particular, se utiliza el mismo suministrado por defecto por Litex.
 
-# UART
+### UART
 Permite la comunicación entre el procesador y un periférico externo, en este caso en particular, es utilizado para cargar programas en el LM32, el cual por defecto trae cargado un bootloader.
   
-# GPIO
+### GPIO
 Este periférico se utilizara para los botones que realizaran tareas determinadas en el juego. Su acceso solo se dara mediante interrupciones.
 
-# AudVid
+### AudVid
 Este periférico ha sido desarrollado desde cero en verilog, su función es organizar los datos que son eniviados a la pantalla, y al DAC desde la SD. Mediante este periférico, el procesador únicamente debe encargarse de modificar un banco registros que inidica la posicion en la pantalla de cada Tile, y el estado de reproduccion de  
 
 

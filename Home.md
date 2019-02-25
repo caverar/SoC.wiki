@@ -6,6 +6,8 @@ Esta consola posee una pantalla LCD de 2,2 pulgadas, con una resolución de 176x
 
 ## Funcionamiento
 Este sistema es capaz de ejecutar un juego en 2D, por medio del uso de Tiles. La pantalla es dividida en 20x16 Casillas, y cada casilla puede cargar un Tile entre 32 disponibles, Un tile es una cuadro de 11x11 pixeles, el cual es diseñado utilizando 16 colores. El conjunto de lites es cargados cada vez que se realiza la transferencia del archivo .bit a la FPGA.
+***
+
 
 
 ## Descripción del SoC
@@ -19,3 +21,5 @@ El encargado de ejecutar el videojuego, sera el procesador LM32, un procesador d
 ## Periféricos
 
 
+
+***

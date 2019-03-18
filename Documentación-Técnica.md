@@ -114,5 +114,8 @@ Este registro de 16 bits, sirve para modificar la información almacenada en el 
 tipo: escritura
 Este registro permite controlar la reproducción de las pistas. Si el bit mas significativo esta activo, entonces la banda sonora almacenada en el registro SoundTrack se reproduce de forma cíclica. Por otro lado un flanco de subida en el segundo bit mas significativo hará que se reproduzca una sola vez un efecto de sonido, que puede ser seleccionado con los 2 bits menos significativos, siendo el 0 para ninguna pista, y 1,2,3 para los efectos de sonido almacenados en los registros internos del periférico. 
 
+A continuación se describen los bloques internos del periférico
 
-
+### MMCM 
+Al igual que el utilizado en el periférico de Vídeo, genera un señal de reloj estable. En este caso de un frecuencia 1411200Hz, siendo esta frecuencia la que se requiere como reloj para la comunicación I2S. Este valor se calcula como el producto de la frecuencia de muestreo(44100Hz), la profundidad de bits (16) y el numero de canales(estereo=2).
+ 

@@ -112,7 +112,7 @@ Este registro de 16 bits, sirve para modificar la información almacenada en el 
 
 ### Registro AudioControlRegister
 tipo: escritura
-Este registro permite controlar la reproducción de las pistas. Si el bit mas significativo esta activo, ...
+Este registro permite controlar la reproducción de las pistas. Si el bit mas significativo esta activo, entonces la banda sonora almacenada en el registro SoundTrack se reproduce de forma cíclica. Por otro lado un flanco de subida en el segundo bit mas significativo hará que se reproduzca una sola vez un efecto de sonido, que puede ser seleccionado con los 2 bits menos significativos, siendo el 0 para ninguna pista, y 1,2,3 para los efectos de sonido almacenados en los registros internos del periférico. 
 
 
 

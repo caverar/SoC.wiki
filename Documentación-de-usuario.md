@@ -62,12 +62,13 @@ Si se quiere modificar la banda sonora, se deberá crear un archivo sin formato 
 
 Por otra parte, si se quieren modificar los efectos de sonido, (lo cual no se recomienda pues lo que están cargados son lo suficientemente versátiles). Se debe modificar los archivos Track1.mem, Track2.mem, Track3.mem, de la misma manera que el archivo de banda sonora, salvo que se puede editar directamente, mediante un editor de código.
 
-Es importante recalcar que si cargan 
+Es importante recalcar que si se modifican los efectos de sonido, es necesario volver sintetizar el programa. 
 
-#Imagen
+# Imagen
 
-Es posible modificar los Tiles 
+El sistema trae por defecto una serie de tiles que corresponden al videojuego Tetris. Sin embargo si se quieren modificar (lo cual implica una gran cantidad de tiempo pues son 32 tiles, y cada uno tiene 121 pixeles), se debe modificar el archivo  VideoData.mem, presente en la carpeta Hardware/Peripheral_Video. Se puede escoger entre 32 colores para cada pixel. La equivalencia de colores se muestra en la siguiente tabla.
 
+![](https://github.com/caverar/SoC/blob/master/Documentacion/Tabla_colores.PNG)
     
  
 

@@ -88,10 +88,19 @@ Se encarga de realizar el proceso de inicizalizacion de la pantalla. Una vez ter
 
 
 ## Audio
+Este periférico es el que se encarga de reproducir la banda sonora y los efectos de sonido del videojuego, consiste en dos sintetizadores de audio, junto a una seria de registros y una salida I2S, tiene tres salidas externas correspondientes a las conexiones del protocolo I2S. A continuación se presenta su diagrama. 
+
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Audio.PNG)
-# Periféricos Aprovechados
-## UART
-## Timer
+
+Este periférico cuenta con tres registros de escritura y no maneja interrupciones. Es capaz de reproducir dos pistas de forma simultanea, una correspondiente a la banda sonora, y otra a los efectos de sonido.
+A continuación se describen sus registros:
+
+### Registro InitilizationEnableRegister
+tipo; escritura
+### Registro SoundTrackInitilization
+tipo; escritura
+### Registro AudioControlRegister
+tipo; escritura
 
 
 

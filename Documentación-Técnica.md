@@ -125,5 +125,5 @@ Almacena la banda sonora, la cual debe ser previamente cargada por el procesador
 ### Track 1,2,3 Register
 Estos tres registros almacenan pequeñas pistas de 8 bits(4 bits por cada canal), las cuales corresponden a los efectos de sonido que se reproducen durante el juego. la salida de datos de estos tres registros se pasa por un multiplexor controlado por la maquina de estados al sintetizador 1.
 
-###
- 
+### Sintetizadores
+Los bloques sintetizador 1 y sintetizador 2, corresponden a un sintetizador estéreo, capaz de reproducir 15 notas de la escala musical a través de ondas cuadradas. La equivalencia en notas de piano seria desde un A3(La 3) hasta un B4 (Si 4). Este sintetizador funciona a un tempo constante no modificable, de 300bpm, equivalente a 5 notas por segundo

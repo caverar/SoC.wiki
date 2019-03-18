@@ -56,8 +56,19 @@ Este periférico se encarga de leer los datos de la banda sonora, y con el fin d
 # Como programar la consola
 A continuación se describe de que manera se puede programar la consola, para desarrollar un videojuego simple, capaz de mostrar 32 tiles diferentes en una pantalla con 320 casillas, reproducir una banda sonora, y tres efectos de sonido, y permitir el uso de 4 botones distintos mediante interrupciones.
 
-## Audio
-Si se quiere modificar la banda sonora, se deberá crear un archivo sin formato, hexadecimal de 188 bytes cada byte corresponde a una nota que se reproduce a un tempo de 300bpm.  
+## Modificar recursos del juego
+# Audio
+Si se quiere modificar la banda sonora, se deberá crear un archivo sin formato hexadecimal de 188 bytes. Cada byte corresponde a las dos notas que se reproducen (1 nota por cada canal) a un tempo de 300bpm. El 0 equivale a un silencio, y las notas correspondientes a los otros 15 términos, pueden ser encontradas en el archivo "Frecuencias Sintetizador.ods" presente dentro de la carpeta Hardware/Peripheral_Audio. Este archivo debe ser cargado en la tarjeta SD, en la posición 00A0, a través de un editor hexadecimal, como por ejemplo HxD.
+
+Por otra parte, si se quieren modificar los efectos de sonido, (lo cual no se recomienda pues lo que están cargados son lo suficientemente versátiles). Se debe modificar los archivos Track1.mem, Track2.mem, Track3.mem, de la misma manera que el archivo de banda sonora, salvo que se puede editar directamente, mediante un editor de código.
+
+Es importante recalcar que si cargan 
+
+#Imagen
+
+Es posible modificar los Tiles 
+
+    
  
 
   

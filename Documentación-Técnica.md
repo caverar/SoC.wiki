@@ -25,7 +25,12 @@ Cada una de las 4 señales de entrada cuenta con un circuito anti rebote, despu�
 Ademas existe dos registros que son creados automáticamente por LITEX, el primero corresponde a una mascara que permite habilitar que interrupciones del periférico se desean usar, el segundo corresponde al registro de atención de interrupciones, cada vez que hay una interrupción este registro se modifica en la posición correspondiente a la señal que genera la interrupción.
 
 ## SD
+
+Este periférico se encarga de gestionar la comunicación entre el procesador y la tarjeta SD, es en ultimas un periférico SPI, con la particularidad de tener control total sobre la señal de CS, ademas de poderse trabajar a través de interrupciones. Este periférico manda información de forma continua a menos de que se le indique lo contrario, es decir que permite enviar dos mensajes seguidos sin tener que poner en 1 la señal CS. A continuación se muestra un diagrama del periférico.
+ 
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/SD.PNG)
+
+
 ## Video
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Video.PNG)
 

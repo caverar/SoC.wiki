@@ -100,15 +100,19 @@ Este periférico es el que se encarga de reproducir la banda sonora y los efecto
 
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Audio.PNG)
 
-Este periférico cuenta con tres registros de escritura y no maneja interrupciones. Es capaz de reproducir dos pistas de forma simultanea, una correspondiente a la banda sonora, y otra a los efectos de sonido.
+Este periférico cuenta con tres registros de escritura y no maneja interrupciones. Es capaz de reproducir dos pistas de forma simultanea, una correspondiente a la banda sonora, y otra a los efectos de sonido. La banda sonora debe ser cargada por el procesador, leyéndola de la tarjeta SD, mientras que los efectos de sonidos no es necesario cargarlos.
 A continuación se describen sus registros:
 
 ### Registro InitilizationEnableRegister
-tipo; escritura
+tipo: escritura
+Este registro de 1 bit habilita o deshabilita la modificación del registro SoundTrack por parte del procesador.
 ### Registro SoundTrackInitilization
-tipo; escritura
+tipo: escritura
+Este registro de 16 bits, sirve para modificar la información almacenada en el registro SoundTrack. Los primeros 8 bits mas significativos corresponden a la dirección dentro del registro SoundTrack, mientras que los 8 menos significativos, corresponden al dato que se quiere almacenar.
+
 ### Registro AudioControlRegister
-tipo; escritura
+tipo: escritura
+Este registro permite controlar la reproducción de las pistas. Si el bit mas significativo esta activo, ...
 
 
 

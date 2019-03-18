@@ -16,8 +16,11 @@ Esta consola posee una pantalla LCD de 2,2 pulgadas, con una resolución de 176x
 ### Modulo Botones
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/moduloBotones.jpeg)
 
-## Funcionamiento
-Este sistema es capaz de ejecutar un juego en 2D, por medio del uso de Tiles. La pantalla es dividida en 20x16 Casillas, y cada casilla puede cargar un Tile entre 32 disponibles, Un tile es una cuadro de 11x11 pixeles, el cual es diseñado utilizando 16 colores. El conjunto de lites es cargados cada vez que se realiza la transferencia del archivo .bit a la FPGA. Por otro lado se utilizan pistas de audio .Wav pre-cargadas en la Tarjeta SD, las cuales son leídas y enviadas a un DAC I2S, según el control del procesador.
+## Resumen del Funcionamiento
+Este sistema es capaz de ejecutar un juego en 2D, por medio del uso de Tiles. La pantalla es dividida en 20x16 Casillas, y cada casilla puede cargar un Tile entre 32 disponibles, Un tile es una cuadro de 11x11 pixeles, el cual es diseñado utilizando 16 colores. El conjunto de Tiles es cargado cada vez que se realiza la transferencia del archivo .bit a la FPGA. Por otro la SD almacena información de una única pista de audio , que se carga al inicio del sistema. El audio es producido a través de dos sintetizadores de onda cuadrada, cada uno es capaz de producir una nota de entre un total de 15 notas. Uno de los sintetizadores se utilizara para reproducir la banda sonora, correspondiente a la pista de audio que almacena la tarjeta sd, mientras que el otro sintetizador se encarga de reproducir los distintos efectos de sonido que se producen en el transcurso de ejecución del juego 
+
+## Videojuego Desarrollado
+Con el motivo de evidenciar el funcionamiento del sistema, se ha desarrollado el videojuego "Tetris"
 
 ## Descripción del SoC
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Diagrama%20WH.png?raw=true)

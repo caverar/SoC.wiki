@@ -16,8 +16,14 @@ A continuación se describen los periféricos que fueron desarrollados desde 0, 
 
 ## Buttons
 
-Este periférico es el que se encarga de recibir la información de los botones externos. Cuenta con 4 entradas externas correspondiente a la señales de cada botón. Cuenta con 4 señales de interrupciones junto a 1 registro de lectura. 
+Este periférico es el que se encarga de recibir la información de los botones externos. Cuenta con 4 entradas externas correspondiente a la señales de cada botón. Cuenta con 4 señales de interrupciones junto a 1 registro de lectura.A continuación muestra un diagrama del periférico. 
+
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Buttons.PNG)
+
+Cada una de las 4 señales de entrada cuenta con un circuito anti rebote, después la señal resultante es almacenada en el registro data del periférico y ademas pasa en paralelo a un detector de flancos de subida. Cada vez que hay un flanco de subida, se habilita la señal de interrupción.
+
+Ademas existe dos registros que son creados automáticamente por LITEX, el primero corresponde a una mascara que permite habilitar que interrupciones del periférico se desean usar, el segundo corresponde al registro de atención de interrupciones, cada vez que hay una interrupción este registro se modifica en la posición correspondiente a la señal que genera la interrupción.
+
 ## SD
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/SD.PNG)
 ## Video

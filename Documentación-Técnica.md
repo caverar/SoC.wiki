@@ -79,10 +79,10 @@ Contiene todas las instrucciones de inicializaon de la pantalla. Este registro e
 Contiene los 32 tiles que se utilizan en ejecución del juego. Este registro también es incializadó al cargar el diseño a la FPGA.
 
 ### Registro de Posición de Tiles
-Corresponde a un arreglo de 320 posición de memoria. Cada posición de memoria indica que tile se debe ubicar en esa posición el pantalla. Este registro es modificado por el procesador de forma indirecta, utilizando de intermediario el Registro TilesControlRegister, el cual contiene la información del dato y la dirección en el arreglo.
+Corresponde a un arreglo de 320 posición de memoria. Cada posición de memoria indica que Tile se debe ubicar en esa posición el pantalla. Este registro es modificado por el procesador de forma indirecta, utilizando de intermediario el Registro TilesControlRegister, el cual contiene la información del dato y la dirección en el arreglo.
 
 ### Maquina de estados
-Se encarga de realizar el proceso de inicizalizacion de la pantalla. Una vez terminado organiza los datos presenten en los registros de forma de Tiles y posición de Tiles, para ser enviados de forma continua, generando la imagen deseada.
+Se encarga de realizar el proceso de inicizalizacion de la pantalla. Una vez terminado organiza los datos presentes en los registros de forma de Tiles y posición de Tiles, para ser enviados de forma continua, generando la imagen deseada.
 
  
 

@@ -22,13 +22,16 @@ Este sistema es capaz de ejecutar un juego en 2D, por medio del uso de Tiles. La
 ## Videojuego Desarrollado
 Con el motivo de evidenciar el funcionamiento del sistema, se ha desarrollado el videojuego "Tetris"
 
-## Descripción del SoC
-![](https://github.com/caverar/SoC/blob/master/Documentacion/Diagrama%20WH.png?raw=true)
+***
 
-El SoC consta de un bus Wishbone, que comunica al maestro del sistema que se indica de color rojo (LM32), con sus eslavos que se indican de color azul (periféricos). Además, el periférico AudVid controla a los tres Subperiféricos, que se indican en verde. Estos Subperiféricos, junto al periférico GPIO, corresponden a los medios de interacción del sistema con el usuario.
+## Descripción del SoC
+
+El SoC consta de un procesador LM32 que controla una serie de periféricos, cada periférico se encarga ya sea del manejo de los módulos externos. o de tareas internas como la espera de tiempos, o la carga del programa. A continuación se explica de forma resumida que hace cada periférico, junto algunas especificaciones generales del procesador.
 
 ## Soft Processor
 El encargado de ejecutar el videojuego, sera el procesador LM32, un procesador de licencia libre, desarrollado por la compañía Lattice con el fin de ser utilizado en sus FPGA. Este procesador cuenta con un tamaño de palabra de 32 bits, posee una ALU que trabaja con un pipeline de 6 niveles, capaz de multiplicar sin la necesidad de un periférico externo, ademas tiene soporte para interrupciones. Su programación se realiza en el lenguaje C.  
+
+***
 
 ## Periféricos
 ### Timer
@@ -40,8 +43,16 @@ Permite la comunicación entre el procesador y un periférico externo, en este c
 ### GPIO
 Este periférico se utilizara para los botones que realizaran tareas determinadas en el juego. Su acceso solo se dara mediante interrupciones.
 
-### AudVid
-Este periférico ha sido desarrollado desde cero en verilog, su función es organizar los datos que son enviados a la pantalla, y al DAC desde la SD. Mediante este periférico, el procesador únicamente debe encargarse de modificar un banco registros que indica la posición en la pantalla de cada Tile, y el estado de reproducción de dos pistas que pueden ser seleccionadas entre un conjunto de 7, las cuales son almacenadas en la tarjeta micro SD.   
+### Audio
+### Video
+### SD
+
+***
+# Como programar la consola
+A continuación se describe de que manera se puede programar la consola, para desarrollar un videojuego simple, capaz de mostrar 32 tiles diferentes en una pantalla con 320 casillas, reproducir una banda sonora, y tres efectos de sonido, y permitir el uso de 4 botones distintos mediante interrupciones.
+
+
+  
 
 
 

@@ -77,7 +77,7 @@ Se recalca que modificar los tiles, implica tener que sintetizar nuevamente.
 
 Para programar un juego en el dispositivo, se deben dejar las primeras funciones que se encuentran en el void main intactas, de esta manera se harán las inicializaciones de periféricos necesarias para el sistema,a continuación se muestran las funciones que no se deben tocar.
 
-`int main(void){
+` int main(void){
 
 	//inicializacion de Perifericos
 		
@@ -89,6 +89,23 @@ Para programar un juego en el dispositivo, se deben dejar las primeras funciones
 	stopSD();	
 	putTile( 0,15);
 `
+
+A partir de allí, las funciones y variables del juego a programar, se deben ubicar en los archivos juego.h, juego.c.
+
+Ademas de ello se tiene el siguiente listado de funciones que permiten reproducir Audio, o modificar la imagen
+
+* puTile(address,tile) : Ubica el tile dado en la dirección especificada
+* wait_ms(time) : Espera un tiempo en ms
+* wait_ns(time) : Espera un tiempo en ns
+* playSoundTrack(): Inicia la reproducción cíclica de la banda sonora
+* stopSoundTrack(): Detiene la reproducción cíclica de la banda sonora
+* playSoundEffect(Track): Reproduce el efecto de sonido seleccionado (valores de 1 a 3)
+
+
+Por ultimo, el código que se quiera ejecutar en los botones, se debe añadir en el isr.c donde se marca cada botón.
+
+De esta manera se tiene una manera simple de implementar un videojuego básico en este sistema
+
 
 
 

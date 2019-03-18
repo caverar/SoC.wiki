@@ -38,15 +38,20 @@ El encargado de ejecutar el videojuego, sera el procesador LM32, un procesador d
 Cumple la función de contador para cuando lo requiere el procesador,en este caso en particular, se utiliza el mismo suministrado por defecto por Litex.
 
 ### UART
-Permite la comunicación entre el procesador y un periférico externo, en este caso en particular, es utilizado para cargar programas en el LM32, el cual por defecto trae cargado un bootloader.
+Permite la comunicación entre el procesador y un periférico externo, en este caso en particular, es utilizado para cargar programas en el LM32, el cual por defecto trae cargado un BIOS que cumple la función bootloader.
   
-### GPIO
-Este periférico se utilizara para los botones que realizaran tareas determinadas en el juego. Su acceso solo se dara mediante interrupciones.
+### Buttons
+Este periférico corresponde a las entradas de los botones. Tiene un registros con el estado de los botones, pero tambien genera interrupciones en los flancos de subida de cada botón.
 
 ### Audio
-### Video
-### SD
+Se trata de un sintetizador estéreo de dos canales (dos pistas estéreo diferentes), el cual trae cargado tres efectos de sonido, y tiene un registro para almacenar una banda sonora, si se requiere. El usuario solo tendrá que decirle al periférico si desea reproducir la banda sonora o no(se reproduce de manera cíclica), y cual de los efectos de sonido se quiere reproducir en un momento determinado (Se reproducen una sola vez).
 
+### Video
+
+Este periférico se encarga de incializar la pantalla y graficar los 32 tiles en las 320 divisiones (16x20) que posee la pantalla según el control del procesador. Los tiles se encuentran almacenados en el periférico de forma predeterminada. Sin embargo el usuario podrá modificarlos, modificando un archivo que los contiene almacenados. y volver a realizar el proceso de síntesis. El usuario solo tendrá que decirle al periférico, en que posición se desea colocar un tile determinado, por medio de una función adjunta en el código. 
+
+### SD
+Este periférico se encarga de leer los datos de la banda sonora, y con el fin de que el procesador pueda suministrárselos al periférico de Audio. Lo único que se debe hacer es utilizar un editor hexadecimal como por ejemplo HxD, y guardar en la posición 00A0 de la SD, la banda sonora. La cual ocupa un valor fijo de 188 bytes
 ***
 # Como programar la consola
 A continuación se describe de que manera se puede programar la consola, para desarrollar un videojuego simple, capaz de mostrar 32 tiles diferentes en una pantalla con 320 casillas, reproducir una banda sonora, y tres efectos de sonido, y permitir el uso de 4 botones distintos mediante interrupciones.

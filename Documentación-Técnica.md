@@ -11,6 +11,8 @@ El procesador utilizado en este SoC, corresponde a un softprocessor de 32 bits, 
 Este procesador soporta hasta 32 periféricos con interrupciones, de los cuales cada periférico puede tener varias interrupciones. En este caso en particular, se utilizan 6 interrupciones. una para el periférico UART, una para el periférico SD, y 4 para el periférico de botones (una para cada botón).   
 
 
+***
+
 # Periféricos Diseñados
 A continuación se describen los periféricos que fueron desarrollados desde 0, para el control de los diferentes módulos externos.
 
@@ -23,6 +25,8 @@ Este periférico es el que se encarga de recibir la información de los botones 
 Cada una de las 4 señales de entrada cuenta con un circuito anti rebote, después la señal resultante es almacenada en el registro data del periférico y ademas pasa en paralelo a un detector de flancos de subida. Cada vez que hay un flanco de subida, se habilita la señal de interrupción.
 
 Ademas existe dos registros que son creados automáticamente por LITEX, el primero corresponde a una mascara que permite habilitar que interrupciones del periférico se desean usar, el segundo corresponde al registro de atención de interrupciones, cada vez que hay una interrupción este registro se modifica en la posición correspondiente a la señal que genera la interrupción.
+
+***
 
 ## SD
 
@@ -60,6 +64,8 @@ Corresponden a los registros de corrimiento que almacenan la información que ll
 Su tarea consiste en general una señal de reloj de 400KHz para la comunicación con la tarjeta SD, ademas se encarga del control del bus SPI, según el estado de los registros Enable y EnableCS.
 
 
+***
+
 ## Video
 Este periférico se encarga de la comunicación con la pantalla, a través del protocolo SPI. por medio 5 salidas externas. El periférico es capaz por si solo de inicializar la pantalla, y mostrar una organización de tiles determinada, según el estado de sus registros internos. Es decir que el procesador solo debe decirle al periférico que tile colocar en que posición de la pantalla. A continuación se muestra su diagrama. 
 
@@ -85,6 +91,8 @@ Corresponde a un arreglo de 320 posición de memoria. Cada posición de memoria 
 Se encarga de realizar el proceso de inicizalizacion de la pantalla. Una vez terminado organiza los datos presentes en los registros de forma de Tiles y posición de Tiles, para ser enviados de forma continua, generando la imagen deseada.
 
  
+
+***
 
 
 ## Audio

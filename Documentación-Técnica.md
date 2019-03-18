@@ -69,7 +69,21 @@ Este periférico cuenta con un único registro de 14 bits llamado TilesControlRe
 
 Este periférico cuenta con los siguiente bloques
 
-### MMCM: Es un bloque de instancia primitiva de la FPGA, que permite generar señales de reloj con frecuencias que no se podrían obtener mediante un divisor de frecuencia convencional, permite ademas tener un latencia muy pequeña entre la señal de reloj maestro y la señal de salida. En este caso se utiliza para generar una señal de 12.5MHz de alta precisión, la cual corresponde a la señal de reloj de la comunicación SPI.
+### MMCM 
+Es un bloque de instancia primitiva de la FPGA, que permite generar señales de reloj con frecuencias que no se podrían obtener mediante un divisor de frecuencia convencional, permite ademas tener un latencia muy pequeña entre la señal de reloj maestro y la señal de salida. En este caso se utiliza para generar una señal de 12.5MHz de alta precisión, la cual corresponde a la señal de reloj de la comunicación SPI.
+
+### Registro de inicialización
+Contiene todas las instrucciones de inicializaon de la pantalla. Este registro es incilizado cada vez que se carga el diseño en la FPGA.
+
+### Registro de forma de Tiles
+Contiene los 32 tiles que se utilizan en ejecución del juego. Este registro también es incializadó al cargar el diseño a la FPGA.
+
+### Registro de Posición de Tiles
+Corresponde a un arreglo de 320 posición de memoria. Cada posición de memoria indica que tile se debe ubicar en esa posición el pantalla. Este registro es modificado por el procesador de forma indirecta, utilizando de intermediario el Registro TilesControlRegister, el cual contiene la información del dato y la dirección en el arreglo.
+
+### Maquina de estados
+Se encarga de realizar el proceso de inicizalizacion de la pantalla. Una vez terminado organiza los datos presenten en los registros de forma de Tiles y posición de Tiles, para ser enviados de forma continua, generando la imagen deseada.
+
  
 
 

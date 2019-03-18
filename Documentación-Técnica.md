@@ -48,6 +48,16 @@ Este registro de 8 bits almacena la ultima trama de datos que llego por el bus S
 Tipo: Escritura
 Este registro de 8 bits almacena los datos que serán enviados en el próxima trama de datos.
 
+### Registro DataClockRegister e Interrupción DataClock
+Tipo: Lectura
+
+Esta señal se encuentra almacenada en un registro, y ademas entra en un detector de flancos de bajada, para generar interrupciones. El objetivo de esta señal es decirle al procesador que es el momento de leer los datos que llegaron y escribir los datos que se enviaran en la siguiente trama. De esta manera se evitan problemas de sincronización, y ademas se facilita la programación del software que desarrolla la comunicación con la tarjeta micro SD.
+
+### Registros internos de entrada y salida
+Corresponden a los registros de corrimiento que almacenan la información que llega, y organizan la información que se envía.
+
+### Maquina de estados
+Su tarea consiste en general una señal de reloj de 400KHz para la comunicación con la tarjeta SD, ademas se encarga del control del bus SPI, según el estado de los registros Enable y EnableCS.
 
 
 ## Video

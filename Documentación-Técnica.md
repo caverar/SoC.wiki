@@ -61,8 +61,11 @@ Su tarea consiste en general una señal de reloj de 400KHz para la comunicación
 
 
 ## Video
+Este periférico se encarga de la comunicación con la pantalla, a través del protocolo SPI. El periférico es capaz por si solo de inicializar la pantalla, y mostrar una organización de tiles determinada, según el estado de sus registros internos. Es decir que el procesador solo debe decirle al periférico que tile colocar en que posición de la pantalla. A continuación se muestra su diagrama. 
+
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Video.PNG)
 
+Este periférico cuenta con un único registro de 14 bits llamado TilesControlRegister. Este registro permite colocar un tile determinado en alguna de las 320 cuadriculas de la pantalla. 
 ## Audio
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Audio.PNG)
 # Periféricos Aprovechados

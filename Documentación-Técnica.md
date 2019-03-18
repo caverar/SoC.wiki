@@ -30,6 +30,25 @@ Este periférico se encarga de gestionar la comunicación entre el procesador y 
  
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/SD.PNG)
 
+El periférico cuenta con tres salidas y una entrada externas, correspondientes al bus de comunicación SPI. Cuenta con 5 registros, 2 de lectura y 4 de escritura, ademas tiene una señal de interrupción.
+
+### Registro EnableRegister:
+Tipo: Escritura
+Este registro de 1 bit sirve para activar  o desactivar el periférico, 1 para activar 0 para desactivar.
+
+### Registro EnableCSRegister:
+Tipo: Escritura
+Este registro de 1 bit sirve para activar la señal de CS, 1 para activar, 0 para desactivar. Cada vez que se modifique esta señal, el periférico esperara al próximo inicio de trama para modificar la señal CS, con tal de garantizar que toda la información sea enviada correctamente.  
+
+### Registro InputDataRegister
+Tipo: Lectura
+Este registro de 8 bits almacena la ultima trama de datos que llego por el bus SPI. 
+
+### Registro OuputDataRegister
+Tipo: Escritura
+Este registro de 8 bits almacena los datos que serán enviados en el próxima trama de datos.
+
+
 
 ## Video
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Video.PNG)

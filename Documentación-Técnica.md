@@ -135,4 +135,4 @@ Este bloque corresponde a un doble sumador de dos entradas, Le llegan las salida
 Este registro de corrimiento, se encarga de convertir los datos paralelos de la salida del sumador, en datos en serie, listos para ser enviados por la salida I2S_DATA. Este registro es sincronizado por la maquina de estados.
 
 ### Maquina de estados
-Este bloque se encarga   
+Este bloque se encarga de controlar las direcciones de entrada de los registros de encaminamiento, el multiplexor de las pistas de efectos de sonido, y el registro de corrimiento a la salida I2S_DATA. Ademas genera la señal I2S_WS, todo a partir del estado del registros de Control "AudioControlRegister". Lo que tiene como resultado, la correcta reproducción de las pistas en el modulo DAC I2S.

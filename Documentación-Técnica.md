@@ -118,4 +118,12 @@ A continuación se describen los bloques internos del periférico
 
 ### MMCM 
 Al igual que el utilizado en el periférico de Vídeo, genera un señal de reloj estable. En este caso de un frecuencia 1411200Hz, siendo esta frecuencia la que se requiere como reloj para la comunicación I2S. Este valor se calcula como el producto de la frecuencia de muestreo(44100Hz), la profundidad de bits (16) y el numero de canales(estereo=2).
+
+### SoundTrackRegister
+Almacena la banda sonora, la cual debe ser previamente cargada por el procesador, de la forma en que se describió anteriormente. La banda sonora es almacenada en 8 bits, 4 bits para cada canal, los cuales serán la entrada del sintetizador 2.
+
+### Track 1,2,3 Register
+Estos tres registros almacenan pequeñas pistas de 8 bits(4 bits por cada canal), las cuales corresponden a los efectos de sonido que se reproducen durante el juego. la salida de datos de estos tres registros se pasa por un multiplexor controlado por la maquina de estados al sintetizador 1.
+
+###
  

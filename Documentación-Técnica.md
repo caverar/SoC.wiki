@@ -126,4 +126,13 @@ Almacena la banda sonora, la cual debe ser previamente cargada por el procesador
 Estos tres registros almacenan pequeñas pistas de 8 bits(4 bits por cada canal), las cuales corresponden a los efectos de sonido que se reproducen durante el juego. la salida de datos de estos tres registros se pasa por un multiplexor controlado por la maquina de estados al sintetizador 1.
 
 ### Sintetizadores
-Los bloques sintetizador 1 y sintetizador 2, corresponden a un sintetizador estéreo, capaz de reproducir 15 notas de la escala musical a través de ondas cuadradas. La equivalencia en notas de piano seria desde un A3(La 3) hasta un B4 (Si 4). Este sintetizador funciona a un tempo constante no modificable, de 300bpm, equivalente a 5 notas por segundo
+Los bloques sintetizador 1 y sintetizador 2, corresponden a un sintetizador estéreo, capaz de reproducir 15 notas de la escala musical a través de ondas cuadradas. La equivalencia en notas de piano seria desde un A3(La 3) hasta un B4 (Si 4). Este sintetizador funciona a un tempo constante no modificable, de 300bpm, equivalente a 5 notas por segundo. Las notas son producidas con una profundidad de bits de 16, lo que implica 32 bits po ara los dos canales.
+
+### Sumador 
+Este bloque corresponde a un doble sumador de dos entradas, Le llegan las salidas de 32 bits de los dos sintetizadores, y el sumador suma los 16 bits mas significativos de una entrada con los 16 bits mas significativos de la otra entrada, y los 16 bits menos significativos de una entrada, con los 16 bits menos significativos de la otra entrada, lo que es equivalente a sumar el canal izquierdo y el canal derecho por separado.
+
+### Shift Register
+Este registro de corrimiento, se encarga de convertir los datos paralelos de la salida del sumador, en datos en serie, listos para ser enviados por la salida I2S_DATA. Este registro es sincronizado por la maquina de estados.
+
+### Maquina de estados
+Este bloque se encarga   

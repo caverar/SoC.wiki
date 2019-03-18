@@ -70,9 +70,26 @@ El sistema trae por defecto una serie de tiles que corresponden al videojuego Te
 
 ![](https://github.com/caverar/SoC/blob/master/Documentacion/Tabla_colores.PNG)
     
- 
+Se recalca que modificar los tiles, implica tener que sintetizar nuevamente.
 
-  
+
+## Código
+
+Para programar un juego en el dispositivo, se deben dejar las primeras funciones que se encuentran en el void main intactas, de esta manera se harán las inicializaciones de periféricos necesarias para el sistema,a continuación se muestran las funciones que no se deben tocar.
+
+`int main(void){
+
+	//inicializacion de Perifericos
+		
+	irq_setmask((1<<7)+(1<<8)+(1<<2));
+	irq_setie(1);
+	Buttons_WB_ev_enable_write((1<<3)+(1<<2)+(1<<1)+1);		
+	initSD();
+	loadSoundTrackDataFromSD();
+	stopSD();	
+	putTile( 0,15);
+`
+
 
 
 
